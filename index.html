@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./css/main.css">
+    <style type="text/tailwindcss"></style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+</head>
+
+<body class="bg-[#FAFAFA]">
+
+    <header class="bg-white h-[80px] shadow-md mb-[48px]">
+        <div class="container flex items-center justify-between h-full">
+            <a href="/" class="text-[24px] font-extrabold">Where in the world?</a>
+
+            <div class="flex items-center gap-6">
+
+                <button
+                    class="cursor-pointer flex items-center gap-2 text-gray-700 hover:text-blue-600 transition font-semibold">
+                    <i class="bi bi-bookmark-fill text-[20px]"></i>
+                    <span>Save</span>
+                </button>
+
+                <button
+                    class="cursor-pointer flex items-center gap-2 text-gray-700 hover:text-red-600 transition font-semibold">
+                    <i class="bi bi-heart-fill text-[20px]"></i>
+                    <span>Like</span>
+                </button>
+
+            </div>
+        </div>
+    </header>
+
+
+    <main>
+        <section>
+            <div class="container">
+                <form class="flex items-center justify-between mb-[48px]">
+
+
+
+                    <input type="text" placeholder="Search for a country…"
+                        class="search-input w-[480px] py-[18px] pl-[74px] bg-white rounded-[5px] shadow-sm outline-none">
+
+
+                    <div class="relative w-[200px]">
+                        <select
+                            class="js-select appearance-none w-full py-[18px] px-[24px] bg-white outline-none shadow-sm rounded-[5px] cursor-pointer">
+                            <option selected disabled>Filter by Name</option>
+                        </select>
+
+                        <i
+                            class="bi bi-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"></i>
+                    </div>
+
+                </form>
+
+            </div>
+        </section>
+
+
+        <section>
+            <div class="container">
+                <ul class="js-ul flex items-center justify-between flex-wrap gap-y-[75px]">
+                    
+                </ul>
+            </div>
+        </section>
+    </main>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="./js/countries.js"></script>
+    <script src="./js/index.js"></script>
+</body>
+
+</html>
