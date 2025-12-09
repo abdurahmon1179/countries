@@ -18,27 +18,34 @@
 
 <body class="bg-[#FAFAFA]">
 
-    <header class="bg-white h-[80px] shadow-md mb-[48px]">
-        <div class="container flex items-center justify-between h-full">
-            <a href="/" class="text-[24px] font-extrabold">Where in the world?</a>
+<header class="bg-white h-[80px] shadow-md mb-[48px]">
+    <div class="container flex items-center justify-between h-full">
 
-            <div class="flex items-center gap-6">
+        <a href="/" class="text-[24px] font-extrabold text-gray-900">Where in the world?</a>
 
-                <button
-                    class="cursor-pointer flex items-center gap-2 text-gray-700 hover:text-blue-600 transition font-semibold">
-                    <i class="bi bi-bookmark-fill text-[20px]"></i>
-                    <span>Save</span>
-                </button>
+        <div class="flex items-center gap-4">
+            <button
+                class="cursor-pointer js-save-list flex items-center gap-2 text-gray-700 hover:text-blue-600 transition font-semibold px-4 py-2 rounded-md border border-gray-200 shadow-sm">
+                <i class="bi bi-bookmark-fill text-[20px]"></i>
+                <span>Save</span>
+            </button>
 
-                <button
-                    class="cursor-pointer flex items-center gap-2 text-gray-700 hover:text-red-600 transition font-semibold">
-                    <i class="bi bi-heart-fill text-[20px]"></i>
-                    <span>Like</span>
-                </button>
+            <button
+                class="cursor-pointer js-like-list flex items-center gap-2 text-gray-700 hover:text-red-600 transition font-semibold px-4 py-2 rounded-md border border-gray-200 shadow-sm">
+                <i class="bi bi-heart-fill text-[20px]"></i>
+                <span>Like</span>
+            </button>
 
-            </div>
+            <button
+                onclick="createCard()"
+                class="cursor-pointer js-create flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-md font-semibold hover:bg-blue-700 transition shadow-md">
+                <i class="bi bi-plus-lg text-[20px]"></i>
+                <span>Create</span>
+            </button>
         </div>
-    </header>
+    </div>
+</header>
+
 
 
     <main>
@@ -49,7 +56,7 @@
 
 
                     <input type="text" placeholder="Search for a country…"
-                        class="search-input w-[480px] py-[18px] pl-[74px] bg-white rounded-[5px] shadow-sm outline-none">
+                        class="search-input js-input w-[480px] py-[18px] pl-[74px] bg-white rounded-[5px] shadow-sm outline-none">
 
 
                     <div class="relative w-[200px]">
@@ -71,11 +78,24 @@
         <section>
             <div class="container">
                 <ul class="js-ul flex items-center justify-between flex-wrap gap-y-[75px]">
-                    
+
                 </ul>
             </div>
         </section>
     </main>
+
+    <div class="js-modal fixed inset-0 z-50 hidden flex items-center justify-center">
+
+        <div class="js-modal-bg absolute inset-0 backdrop-blur-sm"></div>
+
+
+        <div class="js-modal-content bg-white rounded-[10px] w-[500px] h-[400px] p-6 relative shadow-lg z-10">
+
+        </div>
+    </div>
+
+
+
 
 
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>

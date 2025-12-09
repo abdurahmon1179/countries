@@ -18,7 +18,7 @@ const countries = [
         capital: "Brasília",
         active:false,
         saved:false
-    },
+    }, 
     {
         id: 3,
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Flag_of_Iceland.svg/1024px-Flag_of_Iceland.svg.png",
