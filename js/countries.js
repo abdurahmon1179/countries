@@ -1,4 +1,4 @@
-const countries = [
+const defaultCountries = [
     {
         id: 1,
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Flag_of_Germany.svg/2560px-Flag_of_Germany.svg.png",
@@ -80,3 +80,6 @@ const countries = [
         saved:false
     }
 ]
+
+const gotCountry = localStorage.getItem("countries");
+const countries = gotCountry ? JSON.parse(gotCountry) : defaultCountries;

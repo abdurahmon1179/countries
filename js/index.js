@@ -9,6 +9,7 @@ const modalBg = document.querySelector('.js-modal-bg');
 const modalContent = document.querySelector(".js-modal-content")
 
 
+localStorage.setItem("countries", JSON.stringify(countries));
 
 
 
@@ -38,9 +39,16 @@ function cardWrapper(arr, list) {
     elWrapper.innerHTML = null;
     arr.forEach(item => {
         let createdLi = document.createElement("li");
-        createdLi.className = 'w-[264px] bg-white shadow-sm rounded-[5px] overflow-hidden';
+        createdLi.className = 'relative w-[264px] bg-white shadow-sm rounded-[5px] overflow-hidden';
 
         createdLi.innerHTML = `
+            
+            <button 
+                onclick="openMoreMenu(${item.id})"
+                class="absolute cursor-pointer top-3 right-3 text-gray-700 hover:text-black transition">
+                <i class="bi bi-three-dots-vertical text-[20px]"></i>
+            </button>
+
             <img src="${item.img}" class="h-[160px] w-full object-cover" alt="">
 
             <div class="pt-[24px] pl-[24px]">
@@ -63,28 +71,24 @@ function cardWrapper(arr, list) {
             </div>
 
             <div class="flex justify-between px-[24px] py-3 gap-2">
-                
-                
+
                 <button 
                     onclick="toggleAction(${item.id}, 'like')"
                     class="${item.active ? "text-red-600" : "text-gray-700"} cursor-pointer hover:text-red-600 transition">
                     <i class="bi bi-heart-fill text-[18px]"></i>
                 </button>
 
-                
                 <button 
                     onclick="toggleAction(${item.id}, 'save')"
                     class="${item.saved ? "text-blue-600" : "text-gray-700"} cursor-pointer hover:text-blue-600 transition">
                     <i class="bi bi-bookmark-fill text-[18px]"></i>
                 </button>
 
-
                 <button 
                     onclick="updateCard(${item.id})"
                     class="text-gray-700 cursor-pointer hover:text-yellow-500 transition">
                     <i class="bi bi-pencil-fill text-[18px]"></i>
                 </button>
-
 
                 <button 
                     onclick="deleteCard(${item.id})"
@@ -146,7 +150,7 @@ function toggleAction(id, type) {
     if (type === "save") {
         item.saved = !item.saved;
     }
-
+    localStorage.setItem("countries", JSON.stringify(countries));
     cardWrapper(countries, elWrapper);
 }
 
@@ -166,11 +170,6 @@ elLikeList.addEventListener("click", () => {
 
     cardWrapper(likedItems, elWrapper);
 });
-
-
-
-
-
 
 
 
@@ -213,6 +212,7 @@ function deleteCountry() {
         const index = countries.findIndex(item => item.id === deleteId);
         if (index !== -1) {
             countries.splice(index, 1);
+            localStorage.setItem("countries", JSON.stringify(countries));
             cardWrapper(countries, elWrapper);
         }
         closeModal();
@@ -269,6 +269,7 @@ function createCard() {
         };
 
         countries.push(newCountry);
+        localStorage.setItem("countries", JSON.stringify(countries));
         cardWrapper(countries, elWrapper);
         closeModal();
     });
@@ -329,8 +330,15 @@ function updateCard(id) {
         
         findedEditCard.img = `https://flagdownload.com/wp-content/uploads/Flag_of_${letter}_Flat_Round-128x128.png`;
 
-        
+        localStorage.setItem("countries", JSON.stringify(countries));
         cardWrapper(countries, elWrapper);
         closeModal();
     });
+}
+
+
+
+function openMoreMenu(){
+    openModal()
+    modalContent.innerHTML = `<p>More ...<p/>`
 }
